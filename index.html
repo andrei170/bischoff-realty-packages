@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website + SEO Plan | Bischoff Realty</title>
+<style>
+  :root{
+    --gold:#c9a24b; --gold-2:#e7c877; --ink:#0c0c0e; --ink-2:#141418;
+    --line:rgba(201,162,75,.22); --muted:#9a9aa2; --paper:#f6f4ef; --white:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--ink); color:#ececef; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-weight:700; line-height:1.15; letter-spacing:-.01em}
+  .serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px}
+  .gold{color:var(--gold-2)}
+  .eyebrow{font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:600}
+
+  /* NAV */
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 24px; max-width:1040px; margin:0 auto}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.02em}
+  .brand .dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,var(--gold-2),var(--gold))}
+  .navcta{font-size:.82rem; color:#000; background:linear-gradient(135deg,var(--gold-2),var(--gold)); padding:9px 16px; border-radius:8px; text-decoration:none; font-weight:700}
+
+  /* HERO */
+  .hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
+  .hero:before{content:""; position:absolute; inset:0; background:
+    radial-gradient(900px 400px at 80% -10%, rgba(201,162,75,.16), transparent 60%),
+    radial-gradient(700px 500px at 0% 120%, rgba(201,162,75,.08), transparent 60%);}
+  .hero-inner{position:relative; padding:64px 0 76px}
+  .hero h1{font-size:clamp(2.2rem,5.4vw,4rem); margin:18px 0 16px}
+  .hero p.lead{font-size:1.16rem; color:#cfcfd6; max-width:620px}
+  .builtfor{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:.8rem; color:#d8c79a; background:rgba(201,162,75,.06)}
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px; margin-top:30px}
+  .btn{display:inline-block; text-decoration:none; font-weight:700; border-radius:10px; padding:14px 26px; font-size:.95rem}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#000}
+  .btn-ghost{border:1px solid var(--line); color:#ececef}
+
+  section{padding:64px 0; border-bottom:1px solid rgba(255,255,255,.05)}
+  .sec-h{font-size:clamp(1.6rem,3.4vw,2.4rem); margin:12px 0 10px}
+  .sec-sub{color:var(--muted); max-width:640px; margin-bottom:38px}
+
+  /* CURRENT STATE / GAPS */
+  .gap-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px}
+  .gap{background:var(--ink-2); border:1px solid rgba(255,255,255,.06); border-left:3px solid #a33; border-radius:12px; padding:20px 22px}
+  .gap .tag{font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:#e08a8a; font-weight:700}
+  .gap h3{font-size:1.02rem; margin:8px 0 6px}
+  .gap p{font-size:.9rem; color:#b9b9c0}
+  .gap code{background:#000; color:#e7c877; padding:2px 7px; border-radius:5px; font-size:.82rem; border:1px solid var(--line)}
+
+  /* WHAT WE BUILD */
+  .build{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+  .card{background:linear-gradient(180deg,var(--ink-2),#0e0e12); border:1px solid var(--line); border-radius:16px; padding:32px 30px; position:relative}
+  .card .num{font-family:Georgia,serif; font-size:.8rem; color:var(--gold); letter-spacing:.1em}
+  .card h3{font-size:1.5rem; margin:10px 0 6px}
+  .card .sub{color:var(--muted); font-size:.9rem; margin-bottom:20px}
+  .feat{display:flex; gap:12px; padding:10px 0; border-top:1px solid rgba(255,255,255,.06); font-size:.94rem}
+  .feat:first-of-type{border-top:none}
+  .check{flex:0 0 auto; width:20px; height:20px; border-radius:50%; background:rgba(201,162,75,.14); color:var(--gold-2); display:grid; place-items:center; font-size:.7rem; font-weight:800; margin-top:3px}
+
+  /* MONEY STRIP */
+  .money{background:linear-gradient(135deg,rgba(201,162,75,.1),rgba(201,162,75,.02)); border:1px solid var(--line); border-radius:16px; padding:34px; text-align:center}
+  .money h2{font-size:clamp(1.4rem,3vw,2rem); margin-bottom:10px}
+  .money p{color:#cfcfd6; max-width:640px; margin:0 auto}
+
+  /* PRICING */
+  .price-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch}
+  .plan{background:var(--ink-2); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:30px 28px; display:flex; flex-direction:column}
+  .plan.featured{border:1.5px solid var(--gold); box-shadow:0 0 0 1px rgba(201,162,75,.2), 0 30px 60px -30px rgba(201,162,75,.35)}
+  .plan .badge{position:absolute; top:-12px; left:28px; background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#000; font-size:.66rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; padding:5px 12px; border-radius:6px}
+  .plan{position:relative}
+  .plan h3{font-size:1.3rem}
+  .plan .who{color:var(--muted); font-size:.86rem; margin:4px 0 18px}
+  .plan .price{font-size:2.1rem; font-weight:800}
+  .plan .price small{display:block; font-size:.8rem; color:var(--muted); font-weight:500; letter-spacing:.02em; margin-top:4px}
+  .plan ul{list-style:none; margin:20px 0 0}
+  .plan li{padding:8px 0 8px 26px; position:relative; font-size:.92rem; color:#dcdce2}
+  .plan li:before{content:"✓"; position:absolute; left:0; color:var(--gold-2); font-weight:800}
+  .plan .anchor{margin-top:18px; font-size:.82rem; color:#d8c79a; background:rgba(201,162,75,.07); border:1px solid var(--line); border-radius:8px; padding:10px 12px}
+
+  .fineprint{font-size:.8rem; color:var(--muted); margin-top:24px; max-width:720px}
+
+  /* FEATURED PLAN (website + seo) */
+  .featured-plan{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; background:linear-gradient(180deg,var(--ink-2),#0e0e12); border:1.5px solid var(--gold); border-radius:18px; padding:14px; box-shadow:0 30px 60px -30px rgba(201,162,75,.35)}
+  .fp-item{padding:26px 28px}
+  .fp-tag{font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); font-weight:700}
+  .fp-item h3{font-size:1.5rem; margin:8px 0 8px}
+  .fp-price{font-size:2.6rem; font-weight:800; color:#fff; margin-bottom:12px}
+  .fp-price small{font-size:1rem; color:var(--muted); font-weight:600}
+  .fp-item p{font-size:.9rem; color:#b9b9c0}
+  .fp-plus{font-size:2rem; color:var(--gold); font-weight:300; text-align:center}
+
+  /* LADDER (start/growth/pro) */
+  .ladder{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start}
+  .tier{display:flex; flex-direction:column; position:relative; background:var(--ink-2); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:28px 24px}
+  .tier.feat{border:1.5px solid var(--gold); padding-top:34px; box-shadow:0 0 0 1px rgba(201,162,75,.18), 0 26px 50px -28px rgba(201,162,75,.4)}
+  .tier>*{width:100%}
+  .tbadge{position:absolute; top:-11px; left:50%; transform:translateX(-50%); white-space:nowrap; background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#000; font-size:.62rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; padding:5px 12px; border-radius:6px}
+  .tier h3{font-size:1.35rem}
+  .tier .who{color:var(--muted); font-size:.82rem; margin:2px 0 16px}
+  .tier .tprice{font-size:1.7rem; font-weight:800}
+  .tier .tprice small{font-size:.78rem; color:var(--muted); font-weight:600}
+  .tier .tmo{font-size:1.2rem; font-weight:700; color:var(--gold-2); margin-top:2px}
+  .tier .tmo span{font-size:.8rem; color:var(--muted); font-weight:600}
+  .tier ul{list-style:none; margin:18px 0 0}
+  .tier li{padding:7px 0 7px 24px; position:relative; font-size:.88rem; color:#dcdce2}
+  .tier li:before{content:"✓"; position:absolute; left:0; color:var(--gold-2); font-weight:800}
+
+  /* NEXT */
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin-top:10px}
+  .step{border:1px solid rgba(255,255,255,.07); border-radius:12px; padding:22px; background:var(--ink-2)}
+  .step .n{font-family:Georgia,serif; color:var(--gold); font-size:1.4rem}
+  .step h4{margin:8px 0 6px; font-size:1rem}
+  .step p{font-size:.88rem; color:#b9b9c0}
+
+  footer{padding:40px 0; text-align:center; color:var(--muted); font-size:.82rem}
+
+  @media(max-width:760px){
+    .build,.price-grid{grid-template-columns:1fr}
+    .ladder{grid-template-columns:1fr}
+    .featured-plan{grid-template-columns:1fr}
+    .fp-plus{padding:4px 0}
+    .hero-inner{padding:44px 0 54px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand"><span class="dot"></span> AG1 Consulting</div>
+  <a class="navcta" href="#plans">See the plan</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="builtfor">Prepared for Todd Bischoff, Bischoff Realty Inc.</span>
+    <h1>Get found on Google.<br><span class="gold">Turn visitors into closings.</span></h1>
+    <p class="lead">A new website built to rank and convert, plus ongoing SEO that puts Bischoff Realty in front of every buyer and seller searching across your five counties.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#plans">View the Website + SEO plan</a>
+      <a class="btn btn-ghost" href="https://andrei170.github.io/bischoff-realty-demo/" target="_blank" rel="noopener">See the demo site</a>
+    </div>
+  </div>
+</header>
+
+<!-- CURRENT STATE -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Where the site is today</span>
+    <h2 class="sec-h">Your site is invisible to search, and it is fixable</h2>
+    <p class="sec-sub">Bischoff Realty has 40+ years of local closings behind it. The website does not show Google any of that. Here is exactly what is holding it back right now.</p>
+    <div class="gap-grid">
+      <div class="gap">
+        <span class="tag">Title tag</span>
+        <h3>Your page title literally reads "Homepage"</h3>
+        <p>The single most important field for ranking currently says <code>Homepage | Bischoff Realty INC.</code> instead of the words buyers actually search.</p>
+      </div>
+      <div class="gap">
+        <span class="tag">Meta description</span>
+        <h3>No description at all</h3>
+        <p>Google is writing your own search snippet for you, so the result people see is out of your control.</p>
+      </div>
+      <div class="gap">
+        <span class="tag">Headline</span>
+        <h3>Generic H1 with no location</h3>
+        <p>"Your Trusted Real Estate Company" names no city and no service. Google has nothing local to rank you for.</p>
+      </div>
+      <div class="gap">
+        <span class="tag">Content</span>
+        <h3>Very little for Google to read</h3>
+        <p>The site is mostly tools and links with thin text. Search engines rank pages with real, local content, and there is almost none.</p>
+      </div>
+      <div class="gap">
+        <span class="tag">Images</span>
+        <h3>Property photos missing alt text</h3>
+        <p>Image search and accessibility both pass you by because the photos are not described.</p>
+      </div>
+      <div class="gap">
+        <span class="tag">Tracking</span>
+        <h3>No analytics or pixel</h3>
+        <p>You cannot see which visitors turn into calls, so there is no way to know what is working or to grow it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE BUILD -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">The plan</span>
+    <h2 class="sec-h">Two moves: a site built to rank, then SEO that keeps it climbing</h2>
+    <p class="sec-sub">The build makes you findable. The SEO makes you win, and stay near the top for the searches that bring in listings and buyers.</p>
+    <div class="build">
+      <div class="card">
+        <div class="num">01 / ONE-TIME</div>
+        <h3>New Website</h3>
+        <p class="sub">Rebuilt to be fast, mobile-first, and built to convert visitors into calls.</p>
+        <div class="feat"><span class="check">✓</span><div>Keyword-led titles, real meta descriptions, and location headlines on every page</div></div>
+        <div class="feat"><span class="check">✓</span><div>Technical SEO and AI-search (AEO) foundations baked in from day one</div></div>
+        <div class="feat"><span class="check">✓</span><div>Clear calls to action: home valuation, listing search, and a direct line to you</div></div>
+        <div class="feat"><span class="check">✓</span><div>Analytics and lead tracking installed so every visitor is measured</div></div>
+        <div class="feat"><span class="check">✓</span><div>Your real credibility front and center: BBB accredited since 2015, serving the area since 1980</div></div>
+      </div>
+      <div class="card">
+        <div class="num">02 / MONTHLY</div>
+        <h3>SEO + AEO</h3>
+        <p class="sub">Ongoing work to own the local searches the national portals leave open.</p>
+        <div class="feat"><span class="check">✓</span><div>Town and county pages for all your areas: Hamilton, Butler, Franklin, Dearborn, Ripley, Ohio, and Switzerland</div></div>
+        <div class="feat"><span class="check">✓</span><div>Target the "sell my house in [town]" long-tail searches Zillow does not fight for</div></div>
+        <div class="feat"><span class="check">✓</span><div>Google Business Profile claimed, optimized, and kept active</div></div>
+        <div class="feat"><span class="check">✓</span><div>Fresh local content published on a schedule so the site keeps gaining ground</div></div>
+        <div class="feat"><span class="check">✓</span><div>Built to be the answer AI tools give when buyers ask about your market</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONEY -->
+<section>
+  <div class="wrap">
+    <div class="money">
+      <span class="eyebrow">Why it pays for itself</span>
+      <h2>Right now you are handing leads to Zillow and Realtor.com</h2>
+      <p>Those are buyers and sellers who should be finding Bischoff Realty directly. A site that ranks and converts brings that search traffic back to you. One extra closing a year covers the entire plan. Everything past that is business you were not capturing before.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="plans">
+  <div class="wrap">
+    <span class="eyebrow">Your plan</span>
+    <h2 class="sec-h">Website + SEO for Bischoff Realty</h2>
+    <p class="sec-sub">The site you asked about, built to rank, plus the ongoing SEO that keeps it climbing. Two line items, one clear plan.</p>
+
+    <div class="featured-plan">
+      <div class="fp-item">
+        <div class="fp-tag">One-time</div>
+        <h3>New Website</h3>
+        <div class="fp-price">$2,500</div>
+        <p>Full rebuild, mobile-first, built to convert. Technical SEO and AI-search foundations baked in, plus analytics and lead tracking.</p>
+      </div>
+      <div class="fp-plus">+</div>
+      <div class="fp-item">
+        <div class="fp-tag">Monthly</div>
+        <h3>SEO + AEO</h3>
+        <div class="fp-price">$2,500<small>/mo</small></div>
+        <p>County and town pages, local content, Google Business Profile, and long-tail search you can actually win. Built to be the answer AI tools give.</p>
+      </div>
+    </div>
+    <p class="fineprint" style="margin-top:16px">Honest note: SEO compounds over months, so the first wins come from the rebuild and Google Business Profile. No long-term lock-in. Paid-in-full options available (3 months, 6 months).</p>
+  </div>
+</section>
+
+<!-- FULL LADDER -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Want leads faster</span>
+    <h2 class="sec-h">Add ads, and your SEO rides free</h2>
+    <p class="sec-sub">SEO is the long game. Paid ads bring leads from day one. On Growth and Pro, the SEO you saw above is included free for your whole term.</p>
+    <div class="ladder">
+
+      <div class="tier">
+        <h3>Start</h3>
+        <p class="who">Test the water</p>
+        <div class="tprice">$2,500<small> build</small></div>
+        <div class="tmo">+ $2,500<span>/mo</span></div>
+        <ul>
+          <li>New website included</li>
+          <li>Managed ads (Google or Meta)</li>
+          <li>Lead tracking + follow-up</li>
+          <li>SEO available as add-on</li>
+        </ul>
+      </div>
+
+      <div class="tier feat">
+        <span class="tbadge">Most popular</span>
+        <h3>Growth</h3>
+        <p class="who">The one most clients pick</p>
+        <div class="tprice">$2,500<small> build</small></div>
+        <div class="tmo">+ $4,000<span>/mo</span></div>
+        <ul>
+          <li>Everything in Start</li>
+          <li>Bigger ad budget + management</li>
+          <li>Speed-to-lead follow-up</li>
+          <li><strong>SEO + AEO free for your term</strong></li>
+        </ul>
+      </div>
+
+      <div class="tier">
+        <h3>Pro</h3>
+        <p class="who">Own the market</p>
+        <div class="tprice">$2,500<small> build</small></div>
+        <div class="tmo">+ $8,000<span>/mo</span></div>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Top-tier ad budget across channels</li>
+          <li>Priority build + support</li>
+          <li><strong>SEO + AEO free for your term</strong></li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="fineprint">Retainer covers ad spend and management together. Multi-location or bigger budgets are quoted as Custom. Paid-in-full plans (3 or 6 months) unlock the best rate and more free SEO.</p>
+  </div>
+</section>
+
+<!-- CRM -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Add-on</span>
+    <h2 class="sec-h">Never lose a lead again: CRM</h2>
+    <p class="sec-sub">A single place for every enquiry, with automatic follow-up so no buyer or seller slips through the cracks. Works whether the lead comes from search, ads, or word of mouth.</p>
+    <div class="price-grid">
+
+      <div class="plan">
+        <h3>CRM Core</h3>
+        <p class="who">Pipeline, calendar, and the follow-up that closes.</p>
+        <div class="price">$2,000<small style="display:inline;font-size:1rem"> setup</small> + $297<small style="display:inline;font-size:1rem">/mo</small></div>
+        <ul>
+          <li>One pipeline for every lead and deal</li>
+          <li>Calendar and booking built in</li>
+          <li>Core automated follow-up flows</li>
+          <li>Text and email from one inbox</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <h3>CRM Extensive</h3>
+        <p class="who">The full engine: recovery, nurture, and reputation.</p>
+        <div class="price">$3,500<small style="display:inline;font-size:1rem"> setup</small> + $497<small style="display:inline;font-size:1rem">/mo</small></div>
+        <ul>
+          <li>Everything in Core</li>
+          <li>No-show recovery + reactivation</li>
+          <li>Review and reputation automation</li>
+          <li>Multiple pipelines + custom dashboards</li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="fineprint">No guaranteed rankings, leads, or revenue anywhere in this plan. SEO is a compounding process, not an overnight result. You will not outrank the national portals on broad terms, and we do not aim to. The win is owning the local, high-intent searches across your counties. No long-term lock-in.</p>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section style="border-bottom:none">
+  <div class="wrap">
+    <span class="eyebrow">What happens next</span>
+    <h2 class="sec-h">Simple from here</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Pick a lane</h4><p>Website + SEO, or Growth with ads and free SEO.</p></div>
+      <div class="step"><div class="n">2</div><h4>We build</h4><p>New site live and tracked, foundations fixed on day one.</p></div>
+      <div class="step"><div class="n">3</div><h4>We climb</h4><p>Monthly SEO and content take over the local searches.</p></div>
+      <div class="step"><div class="n">4</div><h4>You close</h4><p>More of the right people find you. You do what you do best.</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="https://andrei170.github.io/bischoff-realty-demo/" target="_blank" rel="noopener">See the demo built for you</a>
+      <a class="btn btn-ghost" href="https://andrei170.github.io/bischoff-realty-audit/" target="_blank" rel="noopener">Read the full audit</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Prepared for Bischoff Realty, Inc. &nbsp;|&nbsp; Harrison, OH &nbsp;|&nbsp; AG1 Consulting
+</footer>
+
+</body>
+</html>
